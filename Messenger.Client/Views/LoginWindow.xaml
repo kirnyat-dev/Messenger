@@ -1,0 +1,42 @@
+<Window x:Class="Messenger.Client.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Мессенджер — вход" Height="500" Width="420"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+    </Window.Resources>
+    <StackPanel Margin="20">
+        <TextBlock Text="Адрес сервера" Margin="0,0,0,4" />
+        <Grid Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox Text="{Binding Host, UpdateSourceTrigger=PropertyChanged}" Padding="4" />
+            <Button Grid.Column="1" Content="Найти в сети" Margin="8,0,0,0" Padding="10,4"
+                    Command="{Binding FindServersCommand}" />
+        </Grid>
+
+        <ListBox ItemsSource="{Binding Servers}" SelectedItem="{Binding SelectedServer}"
+                 DisplayMemberPath="Display" Height="80" Margin="0,0,0,12" />
+
+        <TextBlock Text="Логин" Margin="0,0,0,4" />
+        <TextBox Text="{Binding UserName, UpdateSourceTrigger=PropertyChanged}" Padding="4" Margin="0,0,0,8" />
+
+        <TextBlock Text="Пароль" Margin="0,0,0,4" />
+        <PasswordBox x:Name="PasswordInput" PasswordChanged="OnPasswordChanged" Padding="4" Margin="0,0,0,16" />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button Content="Войти" Width="120" Padding="0,6" Margin="0,0,10,0"
+                    IsDefault="True" Command="{Binding LoginCommand}" />
+            <Button Content="Регистрация" Width="120" Padding="0,6"
+                    Command="{Binding RegisterCommand}" />
+        </StackPanel>
+
+        <ProgressBar IsIndeterminate="True" Height="6" Margin="0,16,0,8"
+                     Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}" />
+
+        <TextBlock Text="{Binding Status}" Foreground="Firebrick" TextWrapping="Wrap" Margin="0,4,0,0" />
+    </StackPanel>
+</Window>
