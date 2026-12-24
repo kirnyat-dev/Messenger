@@ -25,6 +25,7 @@ dotnet run --project Messenger.Server -- messenger-server Класс-101 all
 
 Окна 2 и 3 — два WPF-клиента:
 dotnet run --project Messenger.Client
+dotnet .\Messenger.Client\bin\Debug\net8.0-windows\Messenger.Client.dll
 
 Консольный клиент (по желанию):
 dotnet run --project Messenger.Server -- messenger-client localhost
